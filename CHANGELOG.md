@@ -43,6 +43,9 @@ Version numbers follow [Semantic Versioning](https://semver.org); the current ve
   current templates on every run, then builds them and runs unit and Playwright tests against
   a mock Frappe backend.
 - Each regression test was checked both ways: it fails with its fix removed and passes with it.
+- The repo was renamed to **`Tech4socialsector/skills`**. `install.sh`, the README and the
+  plugin command now use the new URL. The local folder stays `~/claude-skills`, and old
+  `claude-skills` URLs redirect for now.
 
 ### Upgrade notes
 - Run `bash ~/claude-skills/install.sh`. You'll see `installed pr`.

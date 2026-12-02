@@ -1,12 +1,12 @@
 # Team Skills for Claude Code
 
-[![CI](https://github.com/Tech4socialsector/claude-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/Tech4socialsector/claude-skills/actions/workflows/ci.yml)
+[![CI](https://github.com/Tech4socialsector/skills/actions/workflows/ci.yml/badge.svg)](https://github.com/Tech4socialsector/skills/actions/workflows/ci.yml)
 
 Shared [Claude Code](https://code.claude.com) skills for the Tech4socialsector team. They teach
 Claude how **we** build Frappe apps, Vue 3 + frappe-ui frontends and dashboards, so every project
 and every teammate gets the same structure, components and security checks, whatever the domain.
 
-Repo: <https://github.com/Tech4socialsector/claude-skills> (public) · [Release notes](CHANGELOG.md)
+Repo: <https://github.com/Tech4socialsector/skills> (public) · [Release notes](CHANGELOG.md)
 
 | Skill | Claude uses it when you… |
 |---|---|
@@ -27,14 +27,14 @@ Works for Claude Code in **VS Code** and in the **terminal**, on Linux, macOS an
 ### 1. Run the installer
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Tech4socialsector/claude-skills/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Tech4socialsector/skills/main/install.sh | bash
 ```
 
 This clones the repo into `~/claude-skills` and installs the skills into `~/.claude/skills`.
 Expected output:
 
 ```
-Cloning https://github.com/Tech4socialsector/claude-skills.git into /home/<you>/claude-skills ...
+Cloning https://github.com/Tech4socialsector/skills.git into /home/<you>/claude-skills ...
   installed  dashboard-guide
   installed  frappe-ui
   installed  pr
@@ -44,7 +44,7 @@ Cloning https://github.com/Tech4socialsector/claude-skills.git into /home/<you>/
 Done: team skills v1.5.0 installed in /home/<you>/.claude/skills
 ```
 
-> Prefer to look first? `git clone https://github.com/Tech4socialsector/claude-skills.git ~/claude-skills`,
+> Prefer to look first? `git clone https://github.com/Tech4socialsector/skills.git ~/claude-skills`,
 > read `install.sh`, then run `bash ~/claude-skills/install.sh`. Same result.
 
 ### 2. Check they're loaded
@@ -173,7 +173,7 @@ git pull
 
 ### Tests and CI
 
-Every push and pull request runs [CI](https://github.com/Tech4socialsector/claude-skills/actions)
+Every push and pull request runs [CI](https://github.com/Tech4socialsector/skills/actions)
 with four jobs. **Don't merge to `main` while CI is red**: teammates install straight from `main`.
 
 | Job | What it checks | Run it locally |
@@ -243,7 +243,7 @@ Use **one** method per machine, or Claude sees two copies of each skill.
 **Claude Code plugin** (skills appear as `team-vue:<skill>`):
 
 ```
-/plugin marketplace add Tech4socialsector/claude-skills
+/plugin marketplace add Tech4socialsector/skills
 /plugin install team-vue@team-skills          → choose "User" scope
 ```
 
