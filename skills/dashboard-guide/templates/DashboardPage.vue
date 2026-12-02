@@ -126,8 +126,12 @@
     <!-- Drilldown: centred, header fixed, body scrolls, server-paginated -->
     <Dialog v-model:open="drill.open" :title="drill.title" size="5xl">
       <div class="space-y-3">
+        <!-- Dialog only renders `message` when there's no body, so describe it here (a11y) -->
+        <DialogDescription as-child>
+          <p class="text-p-sm text-ink-gray-5">{{ scopeSentence }}</p>
+        </DialogDescription>
         <div class="flex flex-wrap items-center justify-between gap-2 text-sm text-ink-gray-5">
-          <span>{{ drillCall.data?.total ?? 0 }} records · {{ scopeSentence }}</span>
+          <span>{{ drillCall.data?.total ?? 0 }} records</span>
           <Button v-if="summary.data?.can_export" label="Export CSV" icon-left="lucide-download" :loading="drill.exporting" @click="exportDrill" />
         </div>
         <ErrorMessage v-if="drillCall.error" :message="drillCall.error" />
@@ -150,6 +154,7 @@ import { computed, reactive } from 'vue'
 import dayjs from 'dayjs'
 import { Badge, Button, DateRangePicker, Dialog, ErrorMessage, MultiSelect } from 'frappe-ui'
 import { BarChart, DonutChart, NumberCard } from 'frappe-ui/charts'
+const DialogDescription = Dialog.Description // accessible description for a Dialog with custom body
 import DataTable from '@/components/common/DataTable.vue'
 import SectionCard from '@/components/common/SectionCard.vue'
 import StatusBadge from '@/components/common/StatusBadge.vue'

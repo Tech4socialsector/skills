@@ -8,6 +8,7 @@ Each folder here is one team skill (`<name>/SKILL.md` + optional `references/` a
 | `vue-architecture/` | team |
 | `vue-common-components/` | team |
 | `frappe-ui/` | official frappe-ui v1.2.0 skill (MIT, unchanged) |
+| `pr/` | [Matt Pocock's `pr` skill](https://www.aihero.dev/skills-pr) (MIT, unchanged) |
 
 **Also installed, but not stored here:** `frappe-app-dev` from
 [frappe/skills](https://github.com/frappe/skills). It's listed in

@@ -9,6 +9,46 @@ Version numbers follow [Semantic Versioning](https://semver.org); the current ve
 
 ---
 
+## v1.5.0 (2026-12-02)
+
+### Features
+- **New skill: `pr`**, by Matt Pocock ([AI Hero](https://www.aihero.dev/skills-pr)), for writing
+  pull request bodies:
+  - **Summary:** the smallest visual that makes the point, such as pseudocode, a call tree, a
+    file tree, Mermaid or a shaped diff
+  - **Evidence:** before and after, such as screenshots or the failing then passing test
+  - **Merge Danger:** a one-way or two-way door, plus the blast radius
+
+  It runs automatically when Claude writes a PR body, or on demand with `/pr`. It's copied
+  unchanged from `mattpocock/skills@fe3b143` (MIT), with `LICENSE.md`, `CREDITS.md` and a
+  `VERSION.md` showing how to update it.
+- **CI on every push and pull request** (GitHub Actions), with four jobs: skills and manifests,
+  installer behaviour, plugin validation, and Vue templates (build, unit and Playwright e2e).
+
+### Bug Fixes
+- `dashboard-guide` drilldown dialog had no accessible description, so screen readers got no
+  context and the console warned on every open. frappe-ui 1.2.0's `Dialog` only renders
+  `message` when there's no custom body. The template now uses `Dialog.Description` for the
+  active filters, and `ui-design.md` documents the pitfall. Found by the new e2e test.
+
+### Implementation
+- `tests/check_skills.py` enforces:
+  - frontmatter on line 1 (guards against the v1.2.0 blank-line bug)
+  - `name` equal to the folder name, and team descriptions ≤ 200 characters
+  - a `LICENSE.md` in every vendored skill
+  - a valid manifest, a CHANGELOG entry for the version, and a valid upstream list
+- `tests/test_install.sh` runs 27 installer checks, including the v1.3.2 self-restart
+  regression.
+- `tests/templates/` is a small app pinned to frappe-ui 1.2.0 + Vite 7. It copies in the
+  current templates on every run, then builds them and runs unit and Playwright tests against
+  a mock Frappe backend.
+- Each regression test was checked both ways: it fails with its fix removed and passes with it.
+
+### Upgrade notes
+- Run `bash ~/claude-skills/install.sh`. You'll see `installed pr`.
+
+---
+
 ## v1.4.1 (2026-11-26)
 
 ### Features
