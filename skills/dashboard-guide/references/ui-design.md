@@ -182,6 +182,9 @@ Never show fake or placeholder numbers when a request fails.
 - The title repeats the metric clicked: "Pending approvals · BA LLB · Nov 2026 (38)".
 - Sortable columns, server pagination, Export CSV in the header.
 - Closing returns to the exact dashboard state (filters, scroll position).
+- **frappe-ui 1.2.0:** `Dialog` only renders its `message` when it has no body content. With a
+  custom body, add `<Dialog.Description as-child><p>…</p></Dialog.Description>` (e.g. the active
+  filters), or screen readers get no description and the console warns.
 
 ## 10. Responsive behaviour
 

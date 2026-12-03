@@ -1,0 +1,25 @@
+{
+  "name": "skills-templates-test",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync": "node sync.mjs",
+    "build": "npm run sync && vite build",
+    "test:unit": "npm run sync && node unit/useDashboardFilters.test.mjs",
+    "test:e2e": "npm run sync && node e2e/e2e.mjs"
+  },
+  "dependencies": {
+    "dayjs": "^1.11.13",
+    "frappe-ui": "1.2.0",
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.0",
+    "autoprefixer": "^10.4.20",
+    "playwright": "1.49.1",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "vite": "^7.3.2"
+  }
+}

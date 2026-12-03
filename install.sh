@@ -2,10 +2,10 @@
 # Install or update the team skills into Claude Code.
 #
 #   Install / update (one line, no clone needed):
-#     curl -fsSL https://raw.githubusercontent.com/Tech4socialsector/claude-skills/main/install.sh | bash
+#     curl -fsSL https://raw.githubusercontent.com/Tech4socialsector/skills/main/install.sh | bash
 #
 #   Or from a clone:
-#     git clone https://github.com/Tech4socialsector/claude-skills.git ~/claude-skills
+#     git clone https://github.com/Tech4socialsector/skills.git ~/claude-skills
 #     bash ~/claude-skills/install.sh
 #
 #   One project only:
@@ -24,7 +24,7 @@
 # Works on Linux, macOS, and Windows (Git Bash / WSL).
 set -euo pipefail
 
-REPO_URL="${REPO_URL:-https://github.com/Tech4socialsector/claude-skills.git}"
+REPO_URL="${REPO_URL:-https://github.com/Tech4socialsector/skills.git}"
 BRANCH="${BRANCH:-main}"
 TARGET="${TARGET:-$HOME/.claude/skills}"
 MANIFEST="$TARGET/.team-skills-installed"

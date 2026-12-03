@@ -9,6 +9,80 @@ Version numbers follow [Semantic Versioning](https://semver.org); the current ve
 
 ---
 
+## v1.6.0 (2026-12-03)
+
+### Features
+- **New skill: `mobile-native`**, by Emil Kowalski. It's the small CSS and meta-tag fixes that
+  make a web app feel installed on a phone instead of like a website: sticky hover states, tap
+  highlight flashes, the `100vh` bug, inputs that zoom the page, laggy taps, pull-to-refresh
+  hijacking scroll, content under the notch, long-press selecting button text, carousels, and
+  status-bar colour, plus testing on real hardware. Claude uses it when building or reviewing
+  mobile web apps and PWAs (for example the Vue portals). It's copied unchanged from
+  `emilkowalski/skills@f2a50de` (MIT), with `LICENSE.md` and a `VERSION.md` showing how to
+  update it.
+
+### Bug Fixes
+- None. A new installer test confirms a case that already worked (see below).
+
+### Implementation
+- New installer test: when a skill was installed with `npx skills` (a symlink from
+  `~/.claude/skills` into `~/.agents/skills`), `install.sh` replaces only the link with the team
+  copy and leaves the `npx` copy untouched. The test was checked both ways: it fails if the
+  installer follows the link.
+- The installer suite now has 31 checks.
+
+### Upgrade notes
+- Run `bash ~/claude-skills/install.sh`. You'll see `installed mobile-native`.
+- If you installed `pr` or `mobile-native` with `npx skills`, the installer replaces those links
+  with the team copies (same content). Your `~/.agents/skills` folder isn't changed.
+- `mobile-native` mentions companion skills `animate` and `animate-expo`. They aren't included
+  and aren't needed.
+
+---
+
+## v1.5.0 (2026-12-02)
+
+### Features
+- **New skill: `pr`**, by Matt Pocock ([AI Hero](https://www.aihero.dev/skills-pr)), for writing
+  pull request bodies:
+  - **Summary:** the smallest visual that makes the point, such as pseudocode, a call tree, a
+    file tree, Mermaid or a shaped diff
+  - **Evidence:** before and after, such as screenshots or the failing then passing test
+  - **Merge Danger:** a one-way or two-way door, plus the blast radius
+
+  It runs automatically when Claude writes a PR body, or on demand with `/pr`. It's copied
+  unchanged from `mattpocock/skills@fe3b143` (MIT), with `LICENSE.md`, `CREDITS.md` and a
+  `VERSION.md` showing how to update it.
+- **CI on every push and pull request** (GitHub Actions), with four jobs: skills and manifests,
+  installer behaviour, plugin validation, and Vue templates (build, unit and Playwright e2e).
+
+### Bug Fixes
+- `dashboard-guide` drilldown dialog had no accessible description, so screen readers got no
+  context and the console warned on every open. frappe-ui 1.2.0's `Dialog` only renders
+  `message` when there's no custom body. The template now uses `Dialog.Description` for the
+  active filters, and `ui-design.md` documents the pitfall. Found by the new e2e test.
+
+### Implementation
+- `tests/check_skills.py` enforces:
+  - frontmatter on line 1 (guards against the v1.2.0 blank-line bug)
+  - `name` equal to the folder name, and team descriptions ≤ 200 characters
+  - a `LICENSE.md` in every vendored skill
+  - a valid manifest, a CHANGELOG entry for the version, and a valid upstream list
+- `tests/test_install.sh` runs 27 installer checks, including the v1.3.2 self-restart
+  regression.
+- `tests/templates/` is a small app pinned to frappe-ui 1.2.0 + Vite 7. It copies in the
+  current templates on every run, then builds them and runs unit and Playwright tests against
+  a mock Frappe backend.
+- Each regression test was checked both ways: it fails with its fix removed and passes with it.
+- The repo was renamed to **`Tech4socialsector/skills`**. `install.sh`, the README and the
+  plugin command now use the new URL. The local folder stays `~/claude-skills`, and old
+  `claude-skills` URLs redirect for now.
+
+### Upgrade notes
+- Run `bash ~/claude-skills/install.sh`. You'll see `installed pr`.
+
+---
+
 ## v1.4.1 (2026-11-26)
 
 ### Features
