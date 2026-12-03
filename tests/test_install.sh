@@ -84,6 +84,14 @@ echo "6. TARGET installs into one project"
 SKIP_PULL=1 TARGET="$W/proj/.claude/skills" bash "$ROOT/install.sh" >/dev/null 2>&1
 for s in "${team_skills[@]}"; do check "project gets $s" '[ -f "$W/proj/.claude/skills/$s/SKILL.md" ]'; done
 
+echo "7. A skill installed by 'npx skills' (symlink into ~/.agents/skills) is replaced safely"
+H7="$W/home7"; mkdir -p "$H7/.agents/skills/${team_skills[1]}" "$H7/.claude/skills"
+printf -- '---\nname: %s\ndescription: npx copy\n---\nNPX-ORIGINAL\n' "${team_skills[1]}" > "$H7/.agents/skills/${team_skills[1]}/SKILL.md"
+ln -s "../../.agents/skills/${team_skills[1]}" "$H7/.claude/skills/${team_skills[1]}"
+SKIP_PULL=1 TARGET="$H7/.claude/skills" bash "$ROOT/install.sh" >/dev/null 2>&1
+check "link replaced by the team copy" '[ ! -L "$H7/.claude/skills/${team_skills[1]}" ] && ! grep -q NPX-ORIGINAL "$H7/.claude/skills/${team_skills[1]}/SKILL.md"'
+check "npx copy it pointed to is untouched" 'grep -q NPX-ORIGINAL "$H7/.agents/skills/${team_skills[1]}/SKILL.md"'
+
 echo
 echo "Result: $PASS passed, $FAIL failed"
 [ "$FAIL" -eq 0 ]

@@ -9,6 +9,37 @@ Version numbers follow [Semantic Versioning](https://semver.org); the current ve
 
 ---
 
+## v1.6.0 (2026-12-03)
+
+### Features
+- **New skill: `mobile-native`**, by Emil Kowalski. It's the small CSS and meta-tag fixes that
+  make a web app feel installed on a phone instead of like a website: sticky hover states, tap
+  highlight flashes, the `100vh` bug, inputs that zoom the page, laggy taps, pull-to-refresh
+  hijacking scroll, content under the notch, long-press selecting button text, carousels, and
+  status-bar colour, plus testing on real hardware. Claude uses it when building or reviewing
+  mobile web apps and PWAs (for example the Vue portals). It's copied unchanged from
+  `emilkowalski/skills@f2a50de` (MIT), with `LICENSE.md` and a `VERSION.md` showing how to
+  update it.
+
+### Bug Fixes
+- None. A new installer test confirms a case that already worked (see below).
+
+### Implementation
+- New installer test: when a skill was installed with `npx skills` (a symlink from
+  `~/.claude/skills` into `~/.agents/skills`), `install.sh` replaces only the link with the team
+  copy and leaves the `npx` copy untouched. The test was checked both ways: it fails if the
+  installer follows the link.
+- The installer suite now has 31 checks.
+
+### Upgrade notes
+- Run `bash ~/claude-skills/install.sh`. You'll see `installed mobile-native`.
+- If you installed `pr` or `mobile-native` with `npx skills`, the installer replaces those links
+  with the team copies (same content). Your `~/.agents/skills` folder isn't changed.
+- `mobile-native` mentions companion skills `animate` and `animate-expo`. They aren't included
+  and aren't needed.
+
+---
+
 ## v1.5.0 (2026-12-02)
 
 ### Features

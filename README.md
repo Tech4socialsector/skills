@@ -14,6 +14,7 @@ Repo: <https://github.com/Tech4socialsector/skills> (public) · [Release notes](
 | `vue-common-components` | build any screen: tables, status badges, cards, dialogs, filters, pickers, empty states |
 | `dashboard-guide` | build, change or review a dashboard (UI design, KPIs, charts, filters, drilldowns, exports, security), with ready Vue + backend templates |
 | `pr` | write a pull request body: Summary (diagram / diff-sketch / tree), Evidence (before → after), Merge Danger (one- or two-way door, blast radius). By [Matt Pocock](https://www.aihero.dev/skills-pr) (MIT, unchanged) |
+| `mobile-native` | build or review a web app / PWA for phones: sticky hover, tap highlight, `100vh` and notch (safe areas), input zoom, pull-to-refresh, bottom sheets, carousels, status bar. By [Emil Kowalski](https://github.com/emilkowalski/skills) (MIT, unchanged) |
 | `frappe-ui` | write frappe-ui markup (official reference for v1.2.0: exact props, slots, tokens, data composables) |
 | `frappe-app-dev` | work in any Frappe app (hooks.py + DocTypes): write or review backend code, run migrate or tests, set up a test site for a PR (official Frappe skill, downloaded by the installer; see [Upstream skills](#upstream-skills)) |
 
@@ -37,11 +38,12 @@ Expected output:
 Cloning https://github.com/Tech4socialsector/skills.git into /home/<you>/claude-skills ...
   installed  dashboard-guide
   installed  frappe-ui
+  installed  mobile-native
   installed  pr
   installed  vue-architecture
   installed  vue-common-components
   installed  frappe-app-dev (upstream frappe/skills@d213dce)
-Done: team skills v1.5.0 installed in /home/<you>/.claude/skills
+Done: team skills v1.6.0 installed in /home/<you>/.claude/skills
 ```
 
 > Prefer to look first? `git clone https://github.com/Tech4socialsector/skills.git ~/claude-skills`,
@@ -51,7 +53,7 @@ Done: team skills v1.5.0 installed in /home/<you>/.claude/skills
 1. VS Code: **Ctrl+Shift+P → Developer: Reload Window**. Terminal: start a new `claude`
    session.
 2. In the Claude Code chat, type `/`. You should see `vue-architecture`,
-   `vue-common-components`, `dashboard-guide`, `frappe-ui`, `pr` and `frappe-app-dev`.
+   `vue-common-components`, `dashboard-guide`, `frappe-ui`, `mobile-native`, `pr` and `frappe-app-dev`.
 3. Try it: *"Add a list page for <DocType> with search and a status column"*. Claude should
    follow the service → composable → page structure and use `DataTable` + `StatusBadge`.
    Or type `/pr` when you open a pull request.
@@ -106,6 +108,7 @@ claude-skills/
 ├── skills/                    ← every team skill lives here, one folder each
 │   ├── dashboard-guide/       SKILL.md, references/, templates/
 │   ├── frappe-ui/             official frappe-ui skill v1.2.0 (MIT, unchanged)
+│   ├── mobile-native/         Emil Kowalski's mobile-native skill (MIT, unchanged)
 │   ├── pr/                    Matt Pocock's pr skill (MIT, unchanged)
 │   ├── vue-architecture/      SKILL.md, references/, templates/
 │   └── vue-common-components/ SKILL.md, references/, templates/
@@ -162,7 +165,7 @@ git pull
   Nothing may come before the first `---`, not even a blank line, or Claude can't read the skill.
 - Keep `SKILL.md` short. Put details in `references/*.md` and code in `templates/`.
 - No secrets, credentials, personal data or internal URLs. **This repo is public.**
-- **Vendored skills** (`frappe-ui/`, `pr/`) are copied unchanged from MIT-licensed repos, with
+- **Vendored skills** (`frappe-ui/`, `mobile-native/`, `pr/`) are copied unchanged from MIT-licensed repos, with
   `LICENSE.md` and a `VERSION.md` saying where they came from and how to update them. Don't edit
   them; put team rules in our own skills.
 - **Don't edit `skills/frappe-ui/`.** It's the official upstream reference. To upgrade it, follow
@@ -179,7 +182,7 @@ with four jobs. **Don't merge to `main` while CI is red**: teammates install str
 | Job | What it checks | Run it locally |
 |---|---|---|
 | Skills & manifests | Every `SKILL.md` starts with valid frontmatter; `name` = folder; team descriptions ≤ 200 chars; vendored skills ship a `LICENSE.md`; manifests, CHANGELOG entry for the version, `upstream-skills.txt`; Python templates compile; ShellCheck | `python3 tests/check_skills.py` |
-| Installer behaviour | 27 checks: one-line install, update + self-restart, deleted-skill removal, local edits kept, upstream folders, clash and bad-line refusal, failed download, project target | `bash tests/test_install.sh` |
+| Installer behaviour | 31 checks: one-line install, update + self-restart, deleted-skill removal, local edits kept, upstream folders, clash and bad-line refusal, failed download, project target, replacing `npx skills` symlinks safely | `bash tests/test_install.sh` |
 | Plugin validation | Official `claude plugin validate .` | `claude plugin validate .` |
 | Vue templates | Builds every template on frappe-ui 1.2.0 + Vite 7; unit tests for `useDashboardFilters`; Playwright e2e on the dashboard and shared components (render, single request per Apply, drilldown, paging, search, sort, 360 px, no console warnings) | `cd tests/templates && npm ci && npx playwright install chromium && npm run build && npm run test:unit && npm run test:e2e` |
 
@@ -267,6 +270,6 @@ zip -r ~/dashboard-guide.zip dashboard-guide
 zip -r ~/pr.zip pr
 ```
 
-Don't upload `frappe-ui` or `frappe-app-dev` to claude.ai, because their descriptions are over
+Don't upload `frappe-ui`, `mobile-native` or `frappe-app-dev` to claude.ai, because their descriptions are over
 claude.ai's 200-character limit. On a Team or Enterprise plan, an owner can provision the skills
 for everyone (Organization settings → Plugins & skills).
